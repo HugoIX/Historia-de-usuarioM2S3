@@ -1,0 +1,336 @@
+body {
+    display: grid;
+    grid-template-columns:  column;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.6;
+    height: 50vh;
+    padding-bottom: 5rem;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    align-items: center;
+    font-size: 100%;
+    font-family: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css";
+    color:#050405;
+    text-decoration-color: #666;
+
+    background-color: #5a2070; 
+    background-image: linear-gradient(rgb(115, 78, 150), #5b2d80, #bc82ec);
+    padding: 10px 0;
+    border-radius: 15px;
+}
+
+/* ------------------------------------------------------------------- */
+/* 1. CONFIGURACIÓN GLOBAL Y MODELO DE CAJA */
+/* ------------------------------------------------------------------- */
+
+* {
+    /* Selector universal: aplica a todos los elementos. */
+    margin: 0;
+    /* Margen externo: espacio fuera del borde de la caja. */
+    padding: 0;
+    /* Relleno interno: espacio entre el borde y el contenido de la caja. */
+    box-sizing: border-box; 
+    /* Regla crucial: el ancho y alto del elemento ahora incluyen el padding y el borde (simplifica el diseño). */
+}
+
+body {
+    font-family: 'Arial', sans-serif; 
+    background-color: rgb(93, 60, 124); /* Fondo claro y sobrio. */
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1200px;
+    /* Ancho máximo para evitar que el contenido se estire demasiado en monitores grandes. */
+    margin: 20px auto; 
+    /* 'auto' en los márgenes izquierdo y derecho: centra el bloque en la página. */
+}
+
+/* Parte que hace de la historia de usuario de la semana 3 en donde se implementa botones interactivos con JS */
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.interactive-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px;
+    padding-top: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.interactive-demo button {
+    background-color: #5a2070;
+    color: #ffffff;
+}
+
+.interactive-demo button:hover {
+    color: #ffd700; 
+    background-color: #805ba3;
+    border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------- */
+/* 2. ENCABEZADO Y HOVER */
+/* ------------------------------------------------------------------- */
+
+/* Todos los enlaces tendrán un efecto de transición suave. */
+/* ------------------------------------------------------------------- */
+/* NAVEGACIÓN (Centrado) */
+/* ------------------------------------------------------------------- */
+
+/* .navbar {
+    background-color: #5a2070; 
+    background-image: linear-gradient(rgb(115, 78, 150), #5b2d80, #bc82ec);
+    padding: 10px 0;
+    border-radius: 15px;
+} Se usó en la Historia de Usuario de la SEMANA 1 */ 
+
+.nav-links {
+    list-style: none; /* Quita los puntos de la lista */
+    
+    /* 1. ACTIVAR FLEXBOX EN EL CONTENEDOR (UL) */
+    display: flex; 
+    
+    /* 2. CENTRAR HORIZONTALMENTE LOS ÍTEMS (LI) */
+    /* justify-content: left;  */
+    
+    /* 3. Centrar verticalmente */
+    /* align-items: center; */
+
+    /*Los puntos 2 y 3 se usaron tambien en la HDUM2S1
+    
+    /* Reglas de caja para el contenedor */
+    margin: 0;
+    padding: 0;
+}
+
+/* parte responsiva */
+
+@media (min-width: 768px) {
+    .nav-links {
+        flex-direction: row; /* Menú vuelve a fila */
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+    }
+
+    .gallery-section {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    }
+}
+
+.nav-links li {
+    /* Añade espacio entre los ítems (Portafolio y Pets) */
+    margin: 0 15px; 
+}
+
+/* Estilos de los enlaces */
+.nav-links a {
+    color: #ffffff; /* Ajusté el color a blanco para que se vea sobre el fondo gris, pero puedes usar el color que desees */
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+/* HOVER EN ENLACES */
+.nav-links a:hover {
+    color: #ffd700; 
+    background-color: #805ba3;
+    border-radius: 4px;
+}
+/* ------------------------------------------------------------------- */
+/* 3. SECCIONES (Diseño de Cajas) */
+/* ------------------------------------------------------------------- */
+
+.section {
+    background-color: rgb(144, 99, 226);
+    padding: 30px; /* Relleno interior para separar el contenido del borde. */
+    padding-top: 15px;
+    margin-bottom: 30px; /* Margen inferior para separar las secciones. */
+    border-radius: 12px; /* Redondea las esquinas de la caja. */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave. */
+}
+
+.section ul li a {
+    text-decoration: none;
+    color: rgb(95, 31, 31);
+}
+
+.section a:hover {
+    color: #ffd700; 
+    background-color: #666;
+}
+
+.section {
+    background-color: rgb(144, 99, 226);
+    padding: 30px;
+    padding-top: 15px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.section.projects ul {
+    display: grid; /* 1. Convertimos la lista en un contenedor Grid */
+    
+    /* 2. Definimos las columnas: 
+    auto-fit: ajusta los elementos al ancho disponible.
+    minmax: cada tarjeta mide mínimo 250px y máximo 1 fracción del total. */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    
+    gap: 20px;             /* 3. Espacio entre las tarjetas del grid */
+    list-style: none;      /* 4. Quita los puntos de la lista */
+    padding: 0;            /* 5. Se elimina el padding por defecto de la ul */
+    margin-top: 20px;
+}
+
+/* Estilizamos los elementos hijos (li) para que parezcan tarjetas */
+.section.projects ul li {
+    background-color: rgb(114, 85, 170); /* Fondo suave para destacar */
+    border-radius: 8px;
+    transition: transform 0.3s ease; /* Para una animación suave */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section.projects ul li:hover {
+    transform: translateY(-5px); /* Pequeño salto al pasar el mouse */
+    background-color: rgba(133, 115, 115, 0.25);
+    border-radius: 8px;
+}
+
+/* Ajustes a los enlaces para que ocupen todo el espacio de la tarjeta */
+.section ul li a {
+    display: block;        /* Hace que todo el cuadro sea clicable */
+    padding: 20px;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    text-align: center;
+}
+
+.section a:hover {
+    color: #ffd700; 
+}
+
+
+/* ------------------------------------------------------------------- */
+/* 4. GALERÍA DE MASCOTAS (GRID Y HOVER) */
+/* ------------------------------------------------------------------- */
+
+.gallery-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* Parte responsiva */
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    }
+
+    .gallery-section {
+        grid-template-columns: repeat(4, 1fr); /* 4 columnas */
+    }
+}
+
+@media (min-width: 900px) {
+    .pet-card.featured {
+        grid-column: span 1; /* Ocupa dos columnas */
+        grid-row: span 1;
+    }
+}
+
+.pet-card {
+    /* La tarjeta individual */
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.pet-image {
+    width: 100%; 
+    height: 400px; /* Fija la altura para uniformidad visual. */
+    object-fit: cover; 
+    /* Asegura que la imagen cubra el área sin distorsionarse, recortando si es necesario. */
+    border-radius: 8px; 
+}
+
+/* EFECTO HOVER DE CRECIMIENTO */
+.pet-card:hover {
+    transform: translateY(-5px) scale(1.03); 
+    /* `transform`: Modifica la posición y escala. `translateY(-5px)` la sube 5px, `scale(1.03)` la agranda 3%. */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+    /* Hace la sombra más profunda. */
+}
+
+/* Esta ultima sección fue agregada para la Historia de Usuario de la semana 2 */
+
+.caramelo1 {
+    grid-column-start: 2; /* permite que la tarjeta ocupe el espacio 2/4 en las columnas ya creadas */
+}
+.motas1 {
+    grid-column-start: 3; /* permite que la tarjeta ocupe el espacio 3/4 en las columnas ya creadas */
+}
+
+/* ------------------------------------------------------------------- */
+/* FOOTER (Con Flexbox para centrar) */
+/* ------------------------------------------------------------------- */
+
+.main-footer {
+    color: white;
+    padding: 25px 0;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-top: 40px;
+
+
+    /* APLICACIÓN DEL DEGRADADO */
+    background-image: linear-gradient(rgb(93, 60, 124), #5b2d80, #8b59b4);
+}
+
+/* Aplicamos display: flex también a los enlaces internos si queremos que se apilen mejor en móvil */
+.footer-links {
+    display: flex;
+    flex-direction: column; /* Apila los enlaces uno encima del otro */
+    align-items: center; /* Centra los ítems apilados */
+}
+
+.footer-links a {
+    margin: 5px 0; /* Margen vertical entre los enlaces */
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+}
+
+.footer-links p {
+    margin-top: 15px; /* Espacio antes de la información de copyright */
+    font-size: 0.9em;
+}
+
+.footer-links a:hover {
+    color: #bba421;
+    background-color: #7429a0;
+    border-radius: 30px;
+}

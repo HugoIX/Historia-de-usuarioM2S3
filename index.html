@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Hugo Pérez</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <h1>🐾 My Pets Gallery 🐾</h1>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Portafolio</a></li>
+                <li><a href="mascotas.html">Pets</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section aboutme">
+            <h2>About Me</h2>
+            <p>
+                I'm Hugo Perez, i'm 31 y/o. I'm a photography enthusiast, in love with motorbikes. Recently studying
+                software Development at Riwi. I enjoy so much go out to eat or ride my bike on the country side with
+                friends or alone, taking photos and record ride videos. I enjoy too listen to music and compose songs
+                for any of my projects.
+            </p>
+            <p>
+                I have 4 cats, who are very kind and lovely and they are the soul of my home because every one there
+                love them.
+            </p>
+        </section>
+
+        <section class="section projects">
+            <h2>Projects</h2>
+            <p>On my recent projects are finish the training at Riwi and start to work on the software industry, this as
+                a step on my focused plans since the last year.</p>
+
+            <ul>
+                <li><a href="https://github.com/HugoIX/Historia-de-usuario." target="_blank">Project 1: Inventory System
+                        (Python)</a></li>
+                <li><a href="https://github.com/HugoIX/appclima" target="_blank">Project 2: Weather App (API
+                        Integration)</a></li>
+                <li><a href="">Project 3: Personal Portafolio (HTML/CSS)</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- A partir de esta parte se integran dos botones donde se hace interactividad con JS  -->
+
+    <section class="interactive-demo section">
+        <h2 id="welcome-msg">Interactive Area</h2>
+        <p id="text-to-change">Este es un texto original que cambiará con un click.</p>
+        <button id="btn-change-text" class="btn btn--green">Cambiar Texto</button>
+
+        <div class="expandable-content">
+            <button id="btn-toggle" class="btn btn--flat">Ver más detalles</button>
+            <div id="extra-content" style="display: none;">
+                <p>¡Sorpresa! Este contenido estaba oculto y ahora puedes verlo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aqui se agrega el archivo de JS que manipulará los botones  -->
+
+    <script src="./script.js"></script> 
+
+    <footer class="main-footer">
+        <div class="footer-links">
+            <p>Contact: </p>
+            <a href="https://www.instagram.com/nosferatography" target="_blank"><i class="fa fa-instagram"></i>
+                Instagram: @nosferatography</a>
+            <a href="https://www.behance.net/hugoperez27" target="_blank"><i class="fa fa-behance"></i> Behance:
+                /hugoperez27</a>
+            <p>&copy; 2024 | All Rigths Reserved</p>
+        </div>
+    </footer>
+</body>
+
+</html>
